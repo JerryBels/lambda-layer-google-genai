@@ -1,0 +1,26 @@
+{
+  "name": "lambda-layer-google-genai",
+  "version": "1.0.0",
+  "repository": "git@github.com:JerryBels/lambda-layer-google-genai.git",
+  "license": "Apache License 2.0",
+  "module": "lambda-layer-google-genai",
+  "devDependencies": {
+    "copy-webpack-plugin": "^6.4.1",
+    "webpack": "^5.65.0",
+    "webpack-cli": "^4.9.1",
+    "webpack-node-externals": "^3.0.0",
+    "zip-webpack-plugin": "^4.0.1"
+  },
+  "dependencies": {
+    "@google/genai": "^1.15.0"
+  },
+  "scripts": {
+    "postinstall": "npm run install-arm && npm run build",
+    "install-arm": "npm install --prefix /tmp/google-genai --arch=arm64 --platform=linux @google/genai && cp -R /tmp/google-genai/node_modules/@google/genai node_modules/",
+    "build": "rm -rf dist && mkdir -p dist/nodejs && cp -R /tmp/google-genai/node_modules/. dist/nodejs/node_modules/ && (cd dist && zip -r google-genai-layer.zip nodejs)"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "author": "Jeremy Belolo <jerrybels@gmail.com>"
+}
